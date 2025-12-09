@@ -37,11 +37,11 @@ Small Django app to search universities by country / state-province and download
 
 ## Screenshot
 
-# Home Page
+### Home Page
 ![App Screenshot](Screenshots/All_uni.png)
 
-# Country Based filtering
+### Country Based filtering
 ![App Screenshot](Screenshots/Country_Filtered.png)
 
-# Country & State/Provience Based filtering
+### Country & State/Provience Based filtering
 ![App Screenshot](Screenshots/Country_State_Filtered.png)
