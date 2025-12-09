@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Search & Card Download</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="mb-4">University Search</h1>
+        
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <label for="countryInput" class="form-label">Enter Country</label>
+                <div class="input-group">
+                    <input id="countryInput" type="text" class="form-control" placeholder="Type country name and press Search or Enter">
+                    <button id="searchBtn" class="btn btn-primary">Search</button>
+                </div>
+                <div class="form-text">Type a country name (e.g. "United States") to load states/provinces.</div>
+            </div>
+            
+            <div class="col-md-6">
+                <label for="stateSelect" class="form-label">Select State/Province</label>
+                <select id="stateSelect" class="form-select" disabled>
+                    <option value="">All States</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="universitiesContainer" class="row">
+            <p class="text-muted">Enter a country to view universities</p>
+        </div>
+    </div>
+
+    <!-- Download Modal -->
+    <div class="modal fade" id="downloadModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Download Card</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Choose format to download:</p>
+                    <button id="downloadJpeg" class="btn btn-primary">Download as JPEG</button>
+                    <button id="downloadPdf" class="btn btn-secondary">Download as PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    {% load static %}
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
