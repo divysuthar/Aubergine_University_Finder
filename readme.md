@@ -17,16 +17,46 @@ Small Django app to search universities by country / state-province and download
    - python manage.py makemigrations
    - python manage.py migrate
 3. Ingest data from JSON
-   - python manage.py ingest_universities path\to\universities.json
+   - python manage.py ingest_universities universities.json
 4. Run dev server
    - python manage.py runserver
 5. Open in browser:
    - http://127.0.0.1:8000/
 
+
 ## API endpoints
-- GET /api/universities/                    — list universities (optional query: ?country=...&state=...)
-- GET /api/states/?country=CountryName      — list distinct states for given country
-- GET /api/university/<id>/                 — detail for a single university
+
+- GET /api/universities/
+  - Description: Return a list of universities.
+  - Query parameters (optional):
+    - country — exact country name (case-sensitive). If omitted, returns all universities.
+    - state — exact state/province name (case-sensitive).
+  - Response (200 OK):
+    {
+      "universities": [
+        { "id": 1, "name": "Name", "country": "Country", "state_province": "State", "website": "http://..." },
+        ...
+      ]
+    }
+  - Example: /api/universities/?country=India&state=Rajasthan
+
+- GET /api/states/
+  - Description: Return distinct states/provinces for a given country.
+  - Query parameters:
+    - country — required. If missing, endpoint returns 400 Bad Request.
+  - Response (200 OK):
+    { "states": ["State1", "State2", ...] }
+  - Example: /api/states/?country=India
+
+- GET /api/university/<id>/
+  - Description: Return details for a single university by its numeric id.
+  - Response (200 OK):
+    { "id": 1, "name": "Name", "country": "Country", "state_province": "State", "website": "http://..." }
+  - If not found returns 404 Not Found.
+
+- Quick example:
+  curl "http://127.0.0.1:8000/api/universities/?country=India"
+
 
 ## Where to update / important files
 - Backend models: university_app/models.py (fields: name, country, state_province, website)
